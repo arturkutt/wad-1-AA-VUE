@@ -1,5 +1,7 @@
 <template>
+  <!-- Renders a post if a with the id exists in store/index.js-->
   <article v-if="post" class="post">
+
     <header class="post-header">
       <h3>{{ post.title }}</h3>
       <span class="date">{{ formattedDate }}</span>
@@ -10,10 +12,12 @@
     </div>
 
     <footer class="post-footer">
-      <button @click="likePost">
+      <!-- triggers likePost method-->
+      <button @click="likePost" class="like-button"> 
         Like {{ post.likes }}
       </button>
     </footer>
+
   </article>
 </template>
 
@@ -28,8 +32,10 @@ export default {
   },
   computed: {
     post() {
+      // component finds its post in store/index.js
       return this.$store.state.posts.find(p => p.id === this.postId);
     },
+    // for date formatting
     formattedDate() {
       if (!this.post) return '';
       const d = new Date(this.post.date);
@@ -40,6 +46,8 @@ export default {
       });
     }
   },
+
+  // method commits mutation
   methods: {
     likePost() {
       this.$store.commit('likePost', this.postId);

@@ -1,13 +1,15 @@
 <template>
   <header class="site-header">
     <nav class="nav-bar">
+      <!-- Main page link, adds CSS class 'active' when current page is 'main'-->
       <a
         href="#"
         :class="{ active: currentPage === 'main' }"
         @click.prevent="$emit('navigate', 'main')"
       >
-        Main
+        Main 
       </a>
+      <!-- Signup page link, adds CSS class 'active' when current page is 'signup'-->
       <a
         href="#"
         :class="{ active: currentPage === 'signup' }"
@@ -22,6 +24,8 @@
 <script>
 export default {
   name: 'HeaderComponent',
+
+  // Props allow app.vue to pass data into this component
   props: {
     currentPage: {
       type: String,
@@ -30,3 +34,7 @@ export default {
   }
 };
 </script>
+
+<style scoped>
+
+</style>

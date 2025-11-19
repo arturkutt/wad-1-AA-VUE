@@ -1,24 +1,34 @@
 <template>
   <section class="signup-page">
-    <h2>Signup page</h2>
+    <!--<h2>Signup page</h2> -->
 
-    <form @submit.prevent="onSubmit" class="signup-form">
-      <label>
-        Email
-        <input type="email" v-model="email" required />
-      </label>
+    <div class="signup-inner">
+      <!-- prevent stops page refresh-->
+      <form id="signupForm" @submit.prevent="onSubmit" class="signup-form">
+        <div class="form-row">
+          <label> Email </label>
+          <input type="email" v-model="email" required />
+        </div>
+        
+        <div class="form-row">
+          <label>Password </label>
+          <input type="password" v-model="password" required />
+        </div>
 
-      <label>
-        Password
-        <input type="password" v-model="password" required />
-      </label>
-
-      <button type="submit">Signup</button>
+        <button class="button" type="submit">Signup</button>
     </form>
+    
+    </div>
 
-    <p v-if="message" class="validation-message">
-      {{ message }}
-    </p>
+     <div class="validation-div">   
+      <p 
+        v-if="message" 
+        :class="['validation-message', isValid ? 'valid' : 'invalid']"
+        >
+        {{ message }}
+      </p>
+    </div>
+
   </section>
 </template>
 
@@ -29,9 +39,12 @@ export default {
     return {
       email: '',
       password: '',
-      message: ''
+      message: '',
+      isValid: false
     };
   },
+
+  // checks password rules
   methods: {
     validatePassword(pw) {
       const errors = [];
@@ -52,19 +65,22 @@ export default {
       if (!/^[A-Z]/.test(pw)) {
         errors.push('should start with an uppercase alphabet');
       }
-      if (!/-/.test(pw)) {
-        errors.push('should include the character "-"');
+      if (!/_/.test(pw)) {
+        errors.push('should include the character "_"');
       }
 
       return errors;
     },
+
+    // method for signup, that uses validatePassword method
     onSubmit() {
       const errors = this.validatePassword(this.password);
       if (errors.length === 0) {
+        this.isValid = true;
         this.message = 'Password is valid.';
       } else {
-        this.message =
-          'The password is not valid - ' + errors.join(', ');
+        this.isValid = false;
+        this.message = 'The password is not valid - ' + errors.join(', ');
       }
     }
   }

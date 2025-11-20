@@ -8,6 +8,7 @@
     </header>
 
     <div class="post-body">
+      <img v-if="post.image" :src="post.image" alt="Post image" class="post-image">
       <p>{{ post.text }}</p>
     </div>
 
